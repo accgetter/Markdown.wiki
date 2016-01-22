@@ -16,11 +16,11 @@ LPにアクセスする際に、UIDを取得できるケースはあまりない
 |:-------------:|:------------- | -----:|
 | name      | mstid|  |
 | expires      | 現在+90日のDate |   |
-| value | [こちらを参照](https://github.com/accgetter/Markdown/wiki/Home/_edit#ruby-%E3%81%A7%E6%9B%B8%E3%81%84%E3%81%9F%E5%A0%B4%E5%90%88%E4%BB%A5%E4%B8%8B%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8) |   |
+| value | [ruby実装イメージを参照] |   |
 | domain | 任意でお願い致します。 |   |
 | path | 任意でお願い致します。 |   |
 
-##### ruby で書いた場合以下のようなイメージ
+##### ruby実装イメージ
 ```
 seed            = 'thisismstidSecretSeedString20160122MadeByNohara'
 uid             = Digest::MD5.hexdigest('1fd4319260779c123f694ug422f6ab98' + seed)
@@ -33,4 +33,4 @@ cookies[:mstid] = { :value => mstid, :expires => 90.days.from_now, :domain => "s
 ```
 * MD5にてハッシュした文字列を使用
 * フォーマット<br>
-  ハッシュ前のキー+"|"+ハッシュされたキー+"|"+ハッシュしたuid
+  ```ハッシュ前のキー+"|"+ハッシュされたキー+"|"+ハッシュしたuid```
